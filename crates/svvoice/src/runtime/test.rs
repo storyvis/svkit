@@ -540,19 +540,9 @@ mod tests {
     use crate::frame::FrameSource;
     use crate::ids::{FrameSeq, SessionId, TurnId};
     use crate::time::VoiceInstant;
-    use std::sync::Arc;
-    use std::task::Wake;
-
-    #[derive(Debug)]
-    struct CountWake;
-
-    impl Wake for CountWake {
-        fn wake(self: Arc<Self>) {}
-        fn wake_by_ref(self: &Arc<Self>) {}
-    }
 
     fn block_on_ready<F: Future>(future: F) -> F::Output {
-        let waker = Waker::from(Arc::new(CountWake));
+        let waker = Waker::noop().clone();
         let mut cx = Context::from_waker(&waker);
         let mut future = Box::pin(future);
         match Pin::new(&mut future).poll(&mut cx) {
@@ -664,7 +654,7 @@ mod tests {
         )
         .expect("inject should succeed");
 
-        let waker = Waker::from(Arc::new(CountWake));
+        let waker = Waker::noop().clone();
         let mut cx = Context::from_waker(&waker);
 
         // Run until idle. This will step input, step middle, and then step output which blocks on blocker.
