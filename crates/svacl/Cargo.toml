@@ -1,0 +1,28 @@
+[package]
+name = "svacl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "ACL permission flags shared between svstudio frontend and backend."
+
+[dependencies]
+bitflags.workspace = true
+serde = { workspace = true, optional = true }
+# Postgres-only; backend (diesel) consumers enable this feature. Off by default
+# so wasm/frontend builds stay lean.
+diesel = { version = "2", features = ["postgres"], optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+diesel = ["dep:diesel"]
+
+# Only the serde round-trip unit tests need a serializer; kept as a dev-dep so
+# it never enters a production or wasm build.
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

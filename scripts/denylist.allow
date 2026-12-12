@@ -1,0 +1,5 @@
+# `<path>:<ERE>`: a denylist hit in <path> on a line matching <ERE> is accepted.
+# Every entry says why it is public on purpose.
+# A test fixture of Cloudflare's 502 page as the browser receives it; the
+# domain in its title is a public product domain.
+crates/svweb/src/http.rs:<title>infervisor\.ai \| 502

@@ -1,0 +1,6 @@
+# Every change needs a code-owner review (branch ruleset on main).
+* @lavabokam
+
+# The wire contract: the server must accept every change here.
+/crates/svtypes/ @lavabokam
+/tags.lock @lavabokam

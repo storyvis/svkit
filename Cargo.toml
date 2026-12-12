@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/svtypes",
+    "crates/svweb",
+    "crates/svacl",
+    "crates/svprompt",
+    "crates/svchat-core",
+    "crates/svvoice",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/storyvis/svkit"
+
+[workspace.dependencies]
+# svkit's own crates.
+svtypes = { path = "crates/svtypes", version = "0.1.0" }
+svweb = { path = "crates/svweb", version = "0.1.0" }
+svacl = { path = "crates/svacl", version = "0.1.0" }
+svprompt = { path = "crates/svprompt", version = "0.1.0" }
+svchat-core = { path = "crates/svchat-core", version = "0.1.0" }
+svvoice = { path = "crates/svvoice", version = "0.1.0" }
+
+# The one git source svkit allows (deny.toml). Same rev the platform pins, so
+# consumers resolve one svid.
+svid = { git = "https://github.com/storyvis/svid", rev = "6e87c15d7f2132381b0a71b8197fda86bd64fc85" }
+
+# Shared (native + wasm). Caret ranges matching the consumers; the consumers'
+# Cargo.lock picks the exact versions.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+async-trait = "0.1"
+bitflags = "2"
+strum = { version = "0.27", features = ["derive"] }
+base64 = "0.22"
+urlencoding = "2"
+tokio-util = { version = "0.7", features = ["rt"] }
+utoipa = "5"
+autosurgeon = "0.11"
+automerge = "0.8"
+diesel = { version = "2", features = ["postgres"] }
+
+# Frontend (wasm). Consumers pin wasm-bindgen exactly; svkit never forces a
+# different one.
+leptos = { version = "0.8.22", default-features = false }
+wasm-bindgen = "0.2.121"
+wasm-bindgen-futures = "0.4"
+wasm-bindgen-test = "0.3"
+js-sys = "0.3"
+send_wrapper = "0.6"
+gloo-timers = { version = "0.4", features = ["futures"] }
+futures-channel = { version = "0.3", default-features = false, features = ["alloc"] }
+futures-util = { version = "0.3", default-features = false }
+web-sys = "0.3"
+
+# The imported code comes from a repository that doesn't run clippy. These
+# style lints are what it trips today; they are allowed so `-D warnings`
+# gates everything else. Delete an entry once the code is clean of it.
+[workspace.lints.rust]
+# svid's derive emits `cfg(feature = "diesel" | "ts")` gates svkit never enables.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("diesel", "ts"))'] }
+
+[workspace.lints.clippy]
+collapsible_if = "allow"
+derivable_impls = "allow"
+large_enum_variant = "allow"
+while_let_loop = "allow"
+empty_line_after_doc_comments = "allow"
+type_complexity = "allow"
+len_without_is_empty = "allow"
+clone_on_copy = "allow"
+redundant_closure = "allow"
+redundant_locals = "allow"

@@ -1,0 +1,23 @@
+[package]
+name        = "svchat-core"
+version     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+rust-version.workspace = true
+repository.workspace = true
+description = "Agent chat thread: block model, sink, thread and composer (headless sb-* markup)"
+
+[dependencies]
+serde                = { workspace = true }
+leptos               = { workspace = true }          # reactive core (RwSignal) — no wasm features here
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+leptos               = { workspace = true, features = ["csr"] }
+web-sys              = { workspace = true, features = ["Document", "Element", "Event", "EventTarget", "HtmlElement", "HtmlTextAreaElement", "KeyboardEvent", "Node", "Window"] }
+wasm-bindgen         = { workspace = true }
+
+[dev-dependencies]
+serde_json           = { workspace = true }
+
+[lints]
+workspace = true

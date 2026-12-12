@@ -1,0 +1,42 @@
+[package]
+name = "svtypes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "StoryVis platform client contract: typed ids (SvIdTag), and the wire types of auth, Drive, collab, media, generation, model cards, voice and teams"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+strum.workspace = true
+svacl.workspace = true
+svid = { workspace = true, features = ["serde", "strum"] }
+autosurgeon = { workspace = true, optional = true }
+utoipa = { workspace = true, optional = true }
+
+# The svid `Svid` derive emits `#[cfg(feature = "serde")]` and
+# `#[cfg(feature = "autosurgeon")]` gates on the generated newtypes, evaluated
+# in the crate that defines `SvIdTag` (this one), so it declares them. Its
+# `diesel` and `ts` gates are never enabled here; the workspace's check-cfg
+# list names them instead of offering features that can't build.
+[features]
+default = ["serde", "strum"]
+serde = []
+strum = []
+# Reconcile/Hydrate impls on the ids, for Automerge (CRDT) consumers.
+autosurgeon = ["dep:autosurgeon", "svid/autosurgeon"]
+postgres = ["svid/postgres"]
+openapi = ["dep:utoipa"]
+# Client builds only: response enums gain an `Unknown` variant that absorbs
+# values a newer server sends (see README, "Compatibility"). Servers never
+# enable it, so they keep refusing unknown values in requests.
+forward-compat = []
+
+[dev-dependencies]
+automerge.workspace = true
+autosurgeon.workspace = true
+
+[lints]
+workspace = true
