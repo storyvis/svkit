@@ -751,20 +751,10 @@ mod tests {
     use std::future::Future;
     use std::pin::Pin;
     use std::rc::Rc;
-    use std::sync::Arc;
-    use std::task::{Context, Poll, Wake, Waker};
-
-    #[derive(Debug)]
-    struct CountWake;
-
-    impl Wake for CountWake {
-        fn wake(self: Arc<Self>) {}
-
-        fn wake_by_ref(self: &Arc<Self>) {}
-    }
+    use std::task::{Context, Poll, Waker};
 
     fn block_on_ready<F: Future>(future: F) -> F::Output {
-        let waker = Waker::from(Arc::new(CountWake));
+        let waker = Waker::noop().clone();
         let mut cx = Context::from_waker(&waker);
         let mut future = Box::pin(future);
         match Pin::new(&mut future).poll(&mut cx) {

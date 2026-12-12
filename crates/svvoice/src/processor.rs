@@ -448,8 +448,7 @@ mod tests {
     use std::future::Future;
     use std::pin::Pin;
     use std::rc::Rc;
-    use std::sync::Arc;
-    use std::task::{Context, Poll, Wake, Waker};
+    use std::task::{Context, Poll, Waker};
 
     struct TestProcessor {
         id: NodeId,
@@ -472,17 +471,8 @@ mod tests {
 
     fn assert_frame_processor<T: FrameProcessor>() {}
 
-    #[derive(Debug)]
-    struct CountWake;
-
-    impl Wake for CountWake {
-        fn wake(self: Arc<Self>) {}
-
-        fn wake_by_ref(self: &Arc<Self>) {}
-    }
-
     fn test_waker() -> Waker {
-        Waker::from(Arc::new(CountWake))
+        Waker::noop().clone()
     }
 
     fn poll_ready<F: Future>(mut future: Pin<&mut F>) -> F::Output {
