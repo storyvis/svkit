@@ -21,8 +21,8 @@ Depend on every svkit crate at the **same tag**. Mixing tags gives two copies of
 
 ```toml
 [workspace.dependencies]
-svtypes = { git = "https://github.com/storyvis/svkit", tag = "v0.1.0" }
-svweb   = { git = "https://github.com/storyvis/svkit", tag = "v0.1.0" }
+svtypes = { git = "https://github.com/storyvis/svkit", tag = "v0.2.0" }
+svweb   = { git = "https://github.com/storyvis/svkit", tag = "v0.2.0" }
 ```
 
 A browser or agent client also enables `svtypes/forward-compat` (see below).
@@ -65,8 +65,8 @@ run for weeks: an open tab or a deployed agent. So:
 
 Issues are welcome. Pull requests are reviewed by the code owners; sign off
 your commits (`git commit -s`, the DCO). CI must pass: formatting, clippy
-(native and wasm32), tests, the wire and tag checks, the reference denylist
-and gitleaks.
+(native and wasm32), tests, the wire and tag checks, svvoice's Tokio check,
+the reference denylist and gitleaks.
 
 Report a vulnerability privately: see [SECURITY.md](SECURITY.md).
 

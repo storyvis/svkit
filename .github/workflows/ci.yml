@@ -69,6 +69,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --locked --workspace --target wasm32-unknown-unknown
       - run: cargo check --locked -p svtypes --target wasm32-unknown-unknown --features forward-compat,autosurgeon
+      # svvoice runs in the browser: no Tokio runtime (tokio's `sync` only).
+      - run: scripts/svvoice-tokio-free.sh
 
   features:
     runs-on: ubuntu-24.04
