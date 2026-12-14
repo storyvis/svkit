@@ -1,0 +1,12 @@
+{
+  "modality": "text+image->text",
+  "input_modalities": [
+    "text",
+    "image"
+  ],
+  "output_modalities": [
+    "text"
+  ],
+  "tokenizer": null,
+  "modalities_source": "described"
+}
