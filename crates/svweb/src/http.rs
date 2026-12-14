@@ -990,6 +990,17 @@ mod fetch_impl {
         Ok(())
     }
 
+    /// DELETE and deserialize the JSON response. (`delete` ignores the
+    /// response; `delete_json` sends a JSON body.)
+    pub async fn delete_returning<T: DeserializeOwned>(url: &str) -> Result<T, ApiError> {
+        let (resp, guard) = fetch_core("DELETE", url, None, None, REQUEST_TIMEOUT_MS).await?;
+        if !resp.ok() {
+            return Err(err_from_response(&resp, &guard).await);
+        }
+        let text = body_text(&resp, &guard).await?;
+        serde_json::from_str(&text).map_err(|e| ApiError::unreadable(e))
+    }
+
     /// POST a raw body (e.g. a `web_sys::File` or `Uint8Array` for upload); deserialize the response into `T`.
     pub async fn post_raw_json<T: DeserializeOwned>(
         url: &str,

@@ -39,7 +39,9 @@ bitflags = "2"
 strum = { version = "0.27", features = ["derive"] }
 base64 = "0.22"
 urlencoding = "2"
-tokio-util = { version = "0.7", features = ["rt"] }
+# svvoice's CancellationToken (tokio's `sync`) only: no runtime feature, so
+# svvoice builds for the browser (scripts/svvoice-tokio-free.sh).
+tokio-util = "0.7"
 utoipa = "5"
 autosurgeon = "0.11"
 automerge = "0.8"
