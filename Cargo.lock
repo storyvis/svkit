@@ -1974,7 +1974,7 @@ dependencies = [
 
 [[package]]
 name = "svacl"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bitflags",
  "diesel",
@@ -1984,7 +1984,7 @@ dependencies = [
 
 [[package]]
 name = "svchat-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "leptos",
  "serde",
@@ -2024,7 +2024,7 @@ dependencies = [
 
 [[package]]
 name = "svprompt"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -2035,7 +2035,7 @@ dependencies = [
 
 [[package]]
 name = "svtypes"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "automerge",
  "autosurgeon",
@@ -2049,7 +2049,7 @@ dependencies = [
 
 [[package]]
 name = "svvoice"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -2060,7 +2060,7 @@ dependencies = [
 
 [[package]]
 name = "svweb"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "futures-channel",

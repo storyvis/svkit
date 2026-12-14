@@ -66,6 +66,12 @@ pub struct Architecture {
     pub output_modalities: Vec<String>,
     #[serde(default)]
     pub tokenizer: Option<String>,
+    /// Who said what the model takes and produces: `described` (an admin),
+    /// `detected` (its provider model's name) or `unknown` (nobody: the
+    /// modalities are the text to text every model starts with, and say
+    /// nothing about what it can take or produce).
+    #[serde(default)]
+    pub modalities_source: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

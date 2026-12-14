@@ -16,6 +16,8 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use svtypes::collab::{HeartbeatResponse, PresenceEntry, SyncDiff};
 use svtypes::drive::{ContainerKind, DriveRootResponse};
+use svtypes::media::{AppliedMedia, Video, VideoError};
+use svtypes::model_card::Architecture;
 use svtypes::tenancy::{InviteDecision, MyInvite};
 use svtypes::{
     AccountId, ApiErrorBody, CollabSessionId, ContainerId, File, FileId, Folder, FolderId,
@@ -202,6 +204,69 @@ fn team_invites() {
             accepted: true,
         },
     );
+}
+
+#[test]
+fn media_video() {
+    check(
+        "media_video",
+        Video {
+            id: "video_1".into(),
+            model: Some("veo-3".into()),
+            status: "failed".into(),
+            progress: Some(100.0),
+            seconds: Some("8".into()),
+            size: Some("1280x720".into()),
+            error: Some(VideoError {
+                code: Some("unsupported_parameter".into()),
+                message: Some("That size is not offered.".into()),
+                param: Some("size".into()),
+            }),
+            sv_file_id: None,
+            sv_applied: Some(AppliedMedia {
+                aspect_ratio: Some("16:9".into()),
+                resolution: Some("720p".into()),
+                outputs: Some(1),
+            }),
+            sv_ignored: Some(vec!["generate_audio".into()]),
+        },
+    );
+}
+
+#[test]
+fn model_architecture() {
+    check(
+        "model_architecture",
+        Architecture {
+            modality: "text+image->text".into(),
+            input_modalities: vec!["text".into(), "image".into()],
+            output_modalities: vec!["text".into()],
+            tokenizer: None,
+            modalities_source: "described".into(),
+        },
+    );
+}
+
+/// v0.1.0 wrote these without the fields v0.2.0 added; they still read, as
+/// absent.
+#[test]
+fn v0_1_0_media_and_architecture_read_without_new_fields() {
+    let video: Video = serde_json::from_value(json!({
+        "id": "video_1", "model": "veo-3", "status": "failed", "progress": 100.0,
+        "seconds": "8", "size": "1280x720",
+        "error": { "code": "unsupported_parameter", "message": "no" },
+        "sv_file_id": null,
+    }))
+    .unwrap();
+    assert_eq!(video.sv_applied, None);
+    assert_eq!(video.sv_ignored, None);
+    assert_eq!(video.error.unwrap().param, None);
+    let architecture: Architecture = serde_json::from_value(json!({
+        "modality": "text->text", "input_modalities": ["text"],
+        "output_modalities": ["text"], "tokenizer": null,
+    }))
+    .unwrap();
+    assert_eq!(architecture.modalities_source, "");
 }
 
 /// A client built with `forward-compat` reads a value a newer server added

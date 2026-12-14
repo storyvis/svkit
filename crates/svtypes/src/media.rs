@@ -50,13 +50,32 @@ pub struct Video {
     pub error: Option<VideoError>,
     /// Extension: the Drive file a completed video is stored as.
     pub sv_file_id: Option<String>,
+    /// Extension: what the provider was sent of the request's media
+    /// parameters, when known.
+    pub sv_applied: Option<AppliedMedia>,
+    /// Extension: options the request was taken with that no provider was
+    /// sent (`generate_audio`, `end_frame_reference`).
+    pub sv_ignored: Option<Vec<String>>,
 }
 
+/// A failed video's reason: `code` is stable (`content_policy_violation`,
+/// `unsupported_parameter`, `rate_limit_exceeded`, `generation_cancelled`,
+/// ...), `message` says why, `param` names a refused request field.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct VideoError {
     pub code: Option<String>,
     pub message: Option<String>,
+    pub param: Option<String>,
+}
+
+/// The media parameters a provider was sent, as it mapped the request's.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AppliedMedia {
+    pub aspect_ratio: Option<String>,
+    pub resolution: Option<String>,
+    pub outputs: Option<u32>,
 }
 
 impl Video {
