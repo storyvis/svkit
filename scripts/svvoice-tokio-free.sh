@@ -2,46 +2,59 @@
 # svvoice runs in the browser, so it must build without a Tokio runtime. It may
 # reach tokio only through tokio-util (for `CancellationToken`), and tokio may
 # have no feature beyond `sync`. Fails otherwise, for the host and for wasm32.
+# tokio-util always brings tokio, so a tree without tokio fails too: the check
+# never passes without having looked at it.
 #
 #   scripts/svvoice-tokio-free.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# CI sets CARGO_TERM_COLOR=always; colour codes would break the matching.
+export CARGO_TERM_COLOR=never
 
-allowed_features='^(default|sync)?$'
+allowed_feature='^(default|sync)$'
 status=0
 for target in "" "wasm32-unknown-unknown"; do
   label=${target:-host}
-  args=(--locked -p svvoice -e normal --prefix none)
+  args=(--locked -p svvoice -e normal --prefix none --color never)
   [[ -n "$target" ]] && args+=(--target "$target")
+  bad=0
 
-  # `tokio v1.2.3 default,sync`; empty when svvoice doesn't reach tokio at all.
-  line=$(cargo tree "${args[@]}" --format '{p} {f}' | awk '$1 == "tokio" { print; exit }')
-  if [[ -z "$line" ]]; then
-    echo "ok ($label): svvoice does not depend on tokio"
+  # One `tokio v1.2.3|default,sync` line per tokio version (repeats end in ` (*)`).
+  tree=$(cargo tree "${args[@]}" --format '{p}|{f}')
+  tokios=$(awk -F'|' '$1 ~ /^tokio v/' <<<"$tree" | sed 's/ (\*)$//' | sort -u)
+  if [[ -z "$tokios" ]]; then
+    echo "FAIL ($label): no tokio in svvoice's tree, but tokio-util always brings it"
+    status=1
     continue
   fi
 
-  features=$(awk '{ print $3 }' <<<"$line")
-  for f in ${features//,/ }; do
-    if ! [[ "$f" =~ $allowed_features ]]; then
-      echo "FAIL ($label): svvoice enables tokio feature '$f'"
-      status=1
-    fi
-  done
+  while IFS='|' read -r package features; do
+    IFS=',' read -r -a feature_list <<<"$features"
+    for f in "${feature_list[@]}"; do
+      if ! [[ "$f" =~ $allowed_feature ]]; then
+        echo "FAIL ($label): $package has feature '$f'"
+        bad=1
+      fi
+    done
 
-  # tokio's direct dependents within svvoice's tree: only tokio-util.
-  while read -r name _; do
-    if [[ "$name" != "tokio" && "$name" != "tokio-util" ]]; then
-      echo "FAIL ($label): svvoice reaches tokio through '$name'"
-      status=1
-    fi
-  done < <(cargo tree "${args[@]}" -i tokio --depth 1 --format '{p}')
+    # This tokio's direct dependents within svvoice's tree: only tokio-util.
+    dependents=$(cargo tree "${args[@]}" -i "tokio@${package#tokio v}" --depth 1 --format '{p}')
+    while read -r name _; do
+      if [[ "$name" != "tokio" && "$name" != "tokio-util" ]]; then
+        echo "FAIL ($label): $package is reached through '$name'"
+        bad=1
+      fi
+    done <<<"$dependents"
 
-  [[ $status -eq 0 ]] && echo "ok ($label): $line, through tokio-util only"
+    if [[ $bad -eq 0 ]]; then
+      echo "ok ($label): $package ($features), through tokio-util only"
+    fi
+  done <<<"$tokios"
+  if [[ $bad -ne 0 ]]; then status=1; fi
 done
 
 if [[ $status -ne 0 ]]; then
   echo
-  cargo tree --locked -p svvoice -e normal,features -i tokio
+  cargo tree --locked -p svvoice -e normal,features -i tokio --color never || true
 fi
 exit $status
