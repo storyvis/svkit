@@ -21,8 +21,8 @@ Depend on every svkit crate at the **same tag**. Mixing tags gives two copies of
 
 ```toml
 [workspace.dependencies]
-svtypes = { git = "https://github.com/storyvis/svkit", tag = "v0.2.0" }
-svweb   = { git = "https://github.com/storyvis/svkit", tag = "v0.2.0" }
+svtypes = { git = "https://github.com/storyvis/svkit", tag = "v0.2.1" }
+svweb   = { git = "https://github.com/storyvis/svkit", tag = "v0.2.1" }
 ```
 
 A browser or agent client also enables `svtypes/forward-compat` (see below).

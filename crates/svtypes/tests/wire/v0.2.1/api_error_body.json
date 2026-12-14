@@ -1,0 +1,5 @@
+{
+  "error_code": "NOT_FOUND",
+  "message": "That file is gone.",
+  "detail": "Reload the folder."
+}
