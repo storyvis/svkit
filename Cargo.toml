@@ -27,7 +27,7 @@ svvoice = { path = "crates/svvoice", version = "0.3.0" }
 
 # The one git source svkit allows (deny.toml). Same rev the platform pins, so
 # consumers resolve one svid.
-svid = { git = "https://github.com/storyvis/svid", rev = "6e87c15d7f2132381b0a71b8197fda86bd64fc85" }
+svid = { git = "https://github.com/storyvis/svid", rev = "e8e3a2a8e87d416693e73fc27dd1549c1d662406" }
 
 # Shared (native + wasm). Caret ranges matching the consumers; the consumers'
 # Cargo.lock picks the exact versions.
