@@ -694,7 +694,7 @@ mod tests {
         let (counter, waker) = counting_waker();
 
         sender.try_send(1).expect("initial send");
-        let mut send = Box::pin(send_or_cancel(&sender, 2, &token));
+        let mut send = std::pin::pin!(send_or_cancel(&sender, 2, &token));
         assert!(matches!(poll_once(send.as_mut(), &waker), Poll::Pending));
 
         source.cancel("interrupt");
@@ -716,7 +716,7 @@ mod tests {
         let (_counter, waker) = counting_waker();
 
         source.cancel("interrupt");
-        let mut send = Box::pin(send_or_cancel(&sender, 9, &token));
+        let mut send = std::pin::pin!(send_or_cancel(&sender, 9, &token));
 
         assert_eq!(
             poll_once(send.as_mut(), &waker),
@@ -733,7 +733,7 @@ mod tests {
         let (_counter, waker) = counting_waker();
 
         receiver.close();
-        let mut send = Box::pin(send_or_cancel(&sender, 9, &token));
+        let mut send = std::pin::pin!(send_or_cancel(&sender, 9, &token));
 
         assert_eq!(
             poll_once(send.as_mut(), &waker),
