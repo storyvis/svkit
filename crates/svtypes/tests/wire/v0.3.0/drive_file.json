@@ -1,0 +1,19 @@
+{
+  "id": "00000000-0000-8000-8000-000000012007",
+  "name": "shot_1.png",
+  "creator_id": "00000000-0000-8000-8000-000000002001",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mime_type": "image/png",
+  "size": 1024,
+  "r2_url": null,
+  "s3_url": null,
+  "gcs_url": null,
+  "local_path": null,
+  "external_url": null,
+  "metadata": {
+    "height": 1080,
+    "width": 1920
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

@@ -433,6 +433,51 @@ pub enum ClientOutputObservation {
     },
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ConversationCreatedObservation {
+    #[serde(flatten)]
+    pub context: ObservationContext,
+    pub conversation_id: ConversationId,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ConversationMessageCommittedObservation {
+    #[serde(flatten)]
+    pub context: ObservationContext,
+    pub conversation_id: ConversationId,
+    pub role: ConversationRole,
+    pub chars: usize,
+    pub revision: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ConversationAssistantDiscardedObservation {
+    #[serde(flatten)]
+    pub context: ObservationContext,
+    pub conversation_id: ConversationId,
+    pub reason: AssistantDiscardReason,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ConversationHistoryEvictedObservation {
+    #[serde(flatten)]
+    pub context: ObservationContext,
+    pub conversation_id: ConversationId,
+    pub evicted_turns: usize,
+    pub evicted_messages: usize,
+    pub evicted_chars: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ConversationMessageTruncatedObservation {
+    #[serde(flatten)]
+    pub context: ObservationContext,
+    pub conversation_id: ConversationId,
+    pub role: ConversationRole,
+    pub original_chars: usize,
+    pub retained_chars: usize,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -711,49 +756,4 @@ mod tests {
         };
         assert!(matches!(state, TurnLifecycleState::Discarded { .. }));
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ConversationCreatedObservation {
-    #[serde(flatten)]
-    pub context: ObservationContext,
-    pub conversation_id: ConversationId,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ConversationMessageCommittedObservation {
-    #[serde(flatten)]
-    pub context: ObservationContext,
-    pub conversation_id: ConversationId,
-    pub role: ConversationRole,
-    pub chars: usize,
-    pub revision: u64,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ConversationAssistantDiscardedObservation {
-    #[serde(flatten)]
-    pub context: ObservationContext,
-    pub conversation_id: ConversationId,
-    pub reason: AssistantDiscardReason,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ConversationHistoryEvictedObservation {
-    #[serde(flatten)]
-    pub context: ObservationContext,
-    pub conversation_id: ConversationId,
-    pub evicted_turns: usize,
-    pub evicted_messages: usize,
-    pub evicted_chars: usize,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ConversationMessageTruncatedObservation {
-    #[serde(flatten)]
-    pub context: ObservationContext,
-    pub conversation_id: ConversationId,
-    pub role: ConversationRole,
-    pub original_chars: usize,
-    pub retained_chars: usize,
 }

@@ -1,0 +1,22 @@
+{
+  "id": "video_1",
+  "model": "veo-3",
+  "status": "failed",
+  "progress": 100.0,
+  "seconds": "8",
+  "size": "1280x720",
+  "error": {
+    "code": "unsupported_parameter",
+    "message": "That size is not offered.",
+    "param": "size"
+  },
+  "sv_file_id": null,
+  "sv_applied": {
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "outputs": 1
+  },
+  "sv_ignored": [
+    "generate_audio"
+  ]
+}

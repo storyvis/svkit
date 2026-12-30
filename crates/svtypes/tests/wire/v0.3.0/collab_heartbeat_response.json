@@ -1,0 +1,27 @@
+{
+  "is_snapshot_leader": true,
+  "presence_changed": false,
+  "presence_hash": 7,
+  "presence": [
+    {
+      "session_id": "00000000-0000-8000-8000-000000002015",
+      "user_id": "00000000-0000-8000-8000-000000002001",
+      "access_level": "write",
+      "user_metadata": {
+        "name": "Ada"
+      },
+      "cursor_x": 12.5,
+      "cursor_y": null
+    }
+  ],
+  "sync": [
+    {
+      "id": 42,
+      "sender_session": "00000000-0000-8000-8000-000000004015",
+      "doc_type": "studio",
+      "sync_data": "AAEC",
+      "created_at": "2026-12-12T00:00:00Z"
+    }
+  ],
+  "sync_has_more": false
+}

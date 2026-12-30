@@ -579,7 +579,7 @@ mod tests {
             source.token(),
             ProcessorContextPorts::new().with_data_output(sender),
         );
-        let mut emit = Box::pin(ctx.emit_data(text_frame("hello")));
+        let mut emit = std::pin::pin!(ctx.emit_data(text_frame("hello")));
 
         poll_ready(emit.as_mut()).expect("emit should succeed");
 
@@ -600,7 +600,7 @@ mod tests {
             source.token(),
             ProcessorContextPorts::new().with_data_output(sender),
         );
-        let mut emit = Box::pin(ctx.emit_data(text_frame("stale")));
+        let mut emit = std::pin::pin!(ctx.emit_data(text_frame("stale")));
 
         let error = poll_ready(emit.as_mut()).expect_err("emit should be cancelled");
 
@@ -627,7 +627,7 @@ mod tests {
             source.token(),
             ProcessorContextPorts::new().with_scheduler_data_output(output),
         );
-        let mut emit = Box::pin(ctx.emit_data(assistant_audio_frame(buffer)));
+        let mut emit = std::pin::pin!(ctx.emit_data(assistant_audio_frame(buffer)));
 
         assert!(matches!(poll_once(emit.as_mut()), Poll::Pending));
 
@@ -699,7 +699,7 @@ mod tests {
     #[test]
     fn missing_context_port_returns_internal_error() {
         let mut ctx = ProcessorContext::new("node", Epoch::ZERO);
-        let mut emit = Box::pin(ctx.emit_data(text_frame("unrouted")));
+        let mut emit = std::pin::pin!(ctx.emit_data(text_frame("unrouted")));
 
         let error = poll_ready(emit.as_mut()).expect_err("missing port should fail");
 
@@ -739,8 +739,8 @@ mod tests {
         };
         let mut ctx = ProcessorContext::new("node", Epoch::ZERO);
 
-        poll_ready(Box::pin(processor.on_start(&mut ctx)).as_mut()).expect("start should succeed");
-        poll_ready(Box::pin(processor.on_stop(&mut ctx)).as_mut()).expect("stop should succeed");
+        poll_ready(std::pin::pin!(processor.on_start(&mut ctx))).expect("start should succeed");
+        poll_ready(std::pin::pin!(processor.on_stop(&mut ctx))).expect("stop should succeed");
 
         assert!(processor.started);
         assert!(processor.stopped);

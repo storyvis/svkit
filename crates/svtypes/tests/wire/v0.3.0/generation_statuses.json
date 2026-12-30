@@ -1,0 +1,9 @@
+[
+  "created",
+  "queued",
+  "running",
+  "partial",
+  "completed",
+  "failed",
+  "cancelled"
+]
