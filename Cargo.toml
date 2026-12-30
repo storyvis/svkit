@@ -10,7 +10,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT OR Apache-2.0"
@@ -18,12 +18,12 @@ repository = "https://github.com/storyvis/svkit"
 
 [workspace.dependencies]
 # svkit's own crates.
-svtypes = { path = "crates/svtypes", version = "0.2.1" }
-svweb = { path = "crates/svweb", version = "0.2.1" }
-svacl = { path = "crates/svacl", version = "0.2.1" }
-svprompt = { path = "crates/svprompt", version = "0.2.1" }
-svchat-core = { path = "crates/svchat-core", version = "0.2.1" }
-svvoice = { path = "crates/svvoice", version = "0.2.1" }
+svtypes = { path = "crates/svtypes", version = "0.3.0" }
+svweb = { path = "crates/svweb", version = "0.3.0" }
+svacl = { path = "crates/svacl", version = "0.3.0" }
+svprompt = { path = "crates/svprompt", version = "0.3.0" }
+svchat-core = { path = "crates/svchat-core", version = "0.3.0" }
+svvoice = { path = "crates/svvoice", version = "0.3.0" }
 
 # The one git source svkit allows (deny.toml). Same rev the platform pins, so
 # consumers resolve one svid.
@@ -43,8 +43,8 @@ urlencoding = "2"
 # svvoice builds for the browser (scripts/svvoice-tokio-free.sh).
 tokio-util = "0.7"
 utoipa = "5"
-autosurgeon = "0.11"
-automerge = "0.8"
+autosurgeon = "0.14"
+automerge = "0.12"
 diesel = { version = "2", features = ["postgres"] }
 
 # Frontend (wasm). Consumers pin wasm-bindgen exactly; svkit never forces a
